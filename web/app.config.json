@@ -1,0 +1,11 @@
+{
+  "gasMarginPercent": 60,
+  "gasBudget": 8000000,
+  "seedBallotGasBudget": 3000000,
+  "pointsPerPat": 10,
+  "permitBackdateSeconds": 120,
+  "defaultVotingDays": 7,
+  "usualSeconds": { "seal": 12, "pay": 6, "open": 12 },
+  "pollSeconds": 6,
+  "receiptSeconds": 1
+}

@@ -1,0 +1,44 @@
+/* Backpat brand tokens. See docs/BRAND.md. Screens use these and nothing else. */
+:root {
+  --marigold: #ffc53d;
+  --marigold-deep: #f5b21f;
+  --paper: #fff8ea;
+  --ink: #2a1420;
+  --hand: #e5402a;
+
+  --ink-2: color-mix(in srgb, var(--ink) 74%, transparent);
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 32%, transparent);
+  --tint: color-mix(in srgb, var(--marigold) 26%, var(--paper));
+  --paper-2: color-mix(in srgb, var(--paper) 76%, transparent);
+  --paper-line: color-mix(in srgb, var(--paper) 18%, transparent);
+
+  --font: "Gabarito Variable", sans-serif;
+  --mono: "Spline Sans Mono Variable", ui-monospace, monospace;
+
+  --t-hero: clamp(38px, 5.7vw, 76px);
+  --t-h2: clamp(32px, 3.9vw, 52px);
+  --t-h3: 24px;
+  --t-lead: 19px;
+  --t-body: 17px;
+  --t-small: 15px;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+
+  --r-pill: 999px;
+  --r-panel: 20px;
+  --r-inner: 12px;
+  --width: 1120px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 140ms;
+  --land: 180ms;
+}

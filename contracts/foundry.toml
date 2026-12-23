@@ -1,0 +1,24 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["node_modules"]
+solc_version = "0.8.27"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 800
+via_ir = true
+fs_permissions = [{ access = "read", path = "./config" }, { access = "read-write", path = "./deployments" }]
+
+[fuzz]
+runs = 64
+
+[invariant]
+runs = 24
+depth = 40
+fail_on_revert = false
+
+[rpc_endpoints]
+anvil = "${ANVIL_RPC_URL}"
+bnb_smart_chain_testnet = "${BSC_TESTNET_RPC_URL}"

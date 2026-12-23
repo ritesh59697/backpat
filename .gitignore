@@ -1,0 +1,17 @@
+node_modules/
+dist/
+artifacts/
+cache/
+types/
+fhevmTemp/
+coverage/
+coverage.json
+.env
+.env.*
+!.env.example
+.DS_Store
+.vercel/
+out/
+broadcast/
+contracts/deployments/31337.json
+*.tsbuildinfo
