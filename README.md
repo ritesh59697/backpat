@@ -2,13 +2,15 @@
 
 **Split the prize together. Nobody sees who gave what.**
 
+**[Try it live: backpat.vercel.app](https://backpat.vercel.app)** Test money on BNB Smart Chain testnet. No wallet or account needed.
+
 * **The problem.** Teams split a prize equally because saying out loud that somebody did more is awkward, and a public vote makes people return favours.
 * **Who it is for.** A team of 3 to 5 people that won a prize, like a hackathon team.
 * **What it does.** Nobody names their own share. Each teammate secretly gives 100 points to the others, and the prize pays itself out by the totals.
 * **What to click.** Tap your teammates' backs until your 100 points are gone. Press **Seal my ballot**, then **Pay everyone**, then **Open my packet**. Press **Try to peek** to see a ballot refuse to open.
 * **How Zama is used.** Ballots are encrypted in the browser. The contract checks, adds and pays them on BNB Smart Chain testnet while they stay encrypted (FHE). No wallet has permission to open a ballot, not even the one that sealed it.
 * **Proof.** [The contract](https://testnet.bscscan.com/address/0x0E249E10b2627661E32142DBfdc9fe3204f84794), [a ballot being sealed](https://testnet.bscscan.com/tx/0x271188229e1ab360641d5421e09cc94eee02b24139d0ba8fcfbcc86c40bad048), [a team being paid](https://testnet.bscscan.com/tx/0x096ad6c8723392dd0014dff4a14e4884e1bae9952fb279d6cd39b114387bbe30), and the [full live run with times](docs/TESTNET.md#live-run).
-* **Not finished.** There is no hosted link yet. Self reviewed, not audited. Test money only. Not tried yet with a real wallet extension. In small teams a share can still [say something about the ballots](#what-can-still-leak).
+* **Not finished.** Self reviewed, not audited. Test money only. Not tried yet with a real wallet extension. In small teams a share can still [say something about the ballots](#what-can-still-leak).
 
 ![The Backpat table: teammates seen from behind, with red hand prints for points](docs/screens/points.png)
 
@@ -19,11 +21,11 @@ Yes. With public points, people copy each other, return favours, and avoid givin
 ## The demo, step by step
 
 1. Open the app. Three teammates (scripts) have already sealed their ballots. You have the last seat. No wallet or account is needed, the page makes a demo wallet for you.
-2. Tap their backs (10 points a tap) or use the sliders until your 100 points are gone. Press **Seal my ballot**. This took about 9 seconds in our [live run](docs/TESTNET.md#live-run).
+2. Tap their backs (10 points a tap) or use the sliders until your 100 points are gone. Press **Seal my ballot**. This took 8 to 13 seconds on the [hosted site](docs/TESTNET.md#hosted-site).
 3. Turn on **What the chain sees**. The table shows the real codes from the contract in place of your points.
 4. Press **Try to peek** under a teammate. It is refused, because the permission list on the chain does not name your wallet. Peeking is a read, so it leaves no transaction.
-5. Press **Pay everyone**. About 5 seconds. Anyone can press it once every ballot is in, or after the deadline. Until somebody does, the prize waits in the contract.
-6. Press **Open my packet**. Your wallet signs, and the number appears. This took 12 to 14 seconds straight after the payout, and about 6 seconds later on.
+5. Press **Pay everyone**. Usually 5 to 9 seconds. The testnet once took 29. Anyone can press it once every ballot is in, or after the deadline. Until somebody does, the prize waits in the contract.
+6. Press **Open my packet**. Your wallet signs, and the number appears. This took 9 to 14 seconds straight after the payout, and about 7 seconds later on.
 
 | A peek is refused | Your share, opened |
 |---|---|
@@ -63,6 +65,7 @@ All of it is in one contract, [`contracts/src/Backpat.sol`](contracts/src/Backpa
 | Where | What worked |
 |---|---|
 | Live BSC testnet, 23 December 2026 | Deploy, two demo tables, sealing, a refused peek, paying, opening a share with real decryption, and opening it again after a reload. We hold the wallets of the demo teammates, so we could open all four shares on both tables. They add up to the 1,200 test USDC prize. [Times and transactions](docs/TESTNET.md#live-run) |
+| [Hosted site](https://backpat.vercel.app), 24 December 2026 | One full visit at a desktop width and one at a phone width, against the live testnet, with gas from the site itself. [Times and transactions](docs/TESTNET.md#hosted-site) |
 | Copy (fork) of BSC testnet | The same steps up to paying, with Zama's live relayer and the [real test token](https://docs.zama.org/protocol/addresses/testnet/apps). A member the token blocks keeps their share and gets it once unblocked |
 | Local test chain, where values are not really encrypted | The whole app in Chrome: a stand in browser wallet, a wallet on the wrong network, a table with too few ballots, and a refused payment that is sent again |
 
@@ -133,7 +136,7 @@ Faucets, gas figures and the test plan are in [docs/TESTNET.md](docs/TESTNET.md)
 
 ## What is not done
 
-* No hosted demo yet. The app ran on our own computer against the live testnet.
+* The hosted demo has a limited number of open tables and a small gas wallet. When either runs out, the page says so.
 * No outside audit. We reviewed the contract ourselves, twice, and wrote down [what we found](docs/SPEC.md#second-self-review).
 * We hold the wallets of the three demo teammates.
 * The app does not stop friends agreeing a deal outside it.

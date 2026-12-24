@@ -103,6 +103,27 @@ Test BNB spent on this run: about 0.0039. Deploy 0.0002, two demo tables and two
 
 After the run we opened 30 more demo tables the same day. We read all of them back from the chain: each has the 1,200 test USDC prize, three sealed ballots and one free seat, and stays open for 45 days.
 
+## Hosted site
+
+24 December 2026, [backpat.vercel.app](https://backpat.vercel.app), on the current contract. Headless Chrome on our own computer. Test BNB came from the site's own gas helper, `web/api/drip.js`. One visit at each width.
+
+| Step | 1280 wide | 390 wide, no peek |
+| --- | --- | --- |
+| Open the app | 2.0 s | 1.8 s |
+| Seal the ballot | 12.4 s | 8.3 s |
+| Peek at a ballot, refused | 2.0 s | not run |
+| Pay everyone | 8.3 s | 28.9 s |
+| Peek at a share, refused | 0.8 s | not run |
+| Open the share, straight after the payout | 11.3 s | 9.0 s |
+| **From opening the page to seeing the share** | **44.3 s** | **55.5 s** |
+| Reload and open again, same share | 6.6 s | 6.7 s |
+| Share shown | 387 of 1,200 test USDC | 129 of 1,200 test USDC |
+| Last transaction | [transaction](https://testnet.bscscan.com/tx/0x29f3a6040875f21cab1c9e3f46e26e441159809d53aecb9a760087f5fd154379) | [transaction](https://testnet.bscscan.com/tx/0x5ea528f857cd19acadd61052cd5d246395ade4b04beefc510235b81ec42924a8) |
+
+One payment took 29 seconds. After 12 seconds the page said it was still working. No side scroll at either width and no errors in the browser. After both visits, 28 demo tables were still open.
+
+The gas helper refused a wrong address and a wrong kind of request. The two visits used about 0.0017 test BNB from its wallet. We searched the files the site serves for the key of that wallet and did not find it.
+
 ## First version of the contract
 
 23 December 2026, headless Chrome on our own computer, the app served locally, BSC testnet and Zama's testnet relayer.
