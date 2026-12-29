@@ -213,6 +213,18 @@ button:disabled {
   margin-left: auto;
   font-size: var(--t-small);
 }
+.code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.code:hover {
+  text-decoration: underline;
+}
 
 /* The room: marigold wall, people, bench */
 .room {
@@ -1030,7 +1042,9 @@ td.no {
   flex: none;
   color: var(--hand);
 }
-.foot a {
+.foot .links {
+  display: flex;
+  gap: var(--s5);
   margin-left: auto;
   white-space: nowrap;
 }
@@ -1259,12 +1273,20 @@ td.no {
   .top {
     height: 64px;
     padding: 0 var(--s4);
-    gap: var(--s3);
+    gap: var(--s2);
   }
   .net {
     font-size: 14px;
+    white-space: nowrap;
   }
-  .net span {
+  .code {
+    min-width: 36px;
+  }
+  .foot .links {
+    margin-left: 0;
+  }
+  .net span,
+  .code span {
     display: none;
   }
   .room {
@@ -1320,5 +1342,12 @@ td.no {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* The narrowest phones keep the footer link only. */
+@media (max-width: 379px) {
+  .top .code {
+    display: none;
   }
 }

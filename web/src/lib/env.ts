@@ -10,6 +10,7 @@ export const rpcUrl: string = env.VITE_RPC_URL || chain.rpcUrls.default.http[0];
 export const keyCheckRpcUrl: string | undefined = env.VITE_KEY_CHECK_RPC_URL || undefined;
 export const dripUrl: string | undefined = env.VITE_DRIP_URL || undefined;
 export const explorerUrl: string | undefined = chain.blockExplorers?.default.url;
+export const repoUrl = config.repoUrl;
 export const gasMarginPercent = Number(env.VITE_GAS_MARGIN_PERCENT || config.gasMarginPercent);
 // Gas for one ballot and one payment, with room. Set it from measurements on the target chain.
 export const gasBudget = BigInt(env.VITE_GAS_BUDGET || config.gasBudget);

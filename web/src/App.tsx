@@ -1,6 +1,7 @@
 import "@fontsource-variable/gabarito/index.css";
 import "@fontsource-variable/spline-sans-mono/wght.css";
 import { useCallback, useEffect, useState } from "react";
+import { GitHub } from "./art/GitHub";
 import { Hand } from "./art/Hand";
 import { Notice } from "./components/Bits";
 import { Create } from "./components/Create";
@@ -8,7 +9,7 @@ import { Story } from "./components/Story";
 import { Bench, Table } from "./components/Table";
 import { money } from "./format";
 import { deployment } from "./lib/contracts";
-import { chain, chainLabel, explorerUrl } from "./lib/env";
+import { chain, chainLabel, explorerUrl, repoUrl } from "./lib/env";
 import { loadMeta, type Meta, reason, type Split } from "./lib/split";
 import { useTable } from "./lib/useTable";
 
@@ -87,6 +88,9 @@ export function App() {
         <span className="net">
           Test money<span>, {chainLabel}</span>
         </span>
+        <a className="code" href={repoUrl} target="_blank" rel="noreferrer" aria-label="Backpat code on GitHub">
+          <GitHub /> <span>GitHub</span>
+        </a>
         <a className="btn quiet compact" href="#/new">
           New table
         </a>
@@ -112,11 +116,16 @@ export function App() {
           <strong>Backpat</strong> runs on {chainLabel === "BNB testnet" ? "BNB Smart Chain testnet" : "a local test chain"} with test money. Built with
           the Zama Protocol. Self reviewed, not audited.
         </p>
-        {meta && explorerUrl && (
-          <a href={`${explorerUrl}/address/${meta.app}`} target="_blank" rel="noreferrer">
-            See the contract
+        <span className="links">
+          <a href={repoUrl} target="_blank" rel="noreferrer">
+            Code on GitHub
           </a>
-        )}
+          {meta && explorerUrl && (
+            <a href={`${explorerUrl}/address/${meta.app}`} target="_blank" rel="noreferrer">
+              See the contract
+            </a>
+          )}
+        </span>
       </footer>
     </>
   );
